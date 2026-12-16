@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('content')
+<div class="breadcrumb"><a href="{{ route('queue.index') }}">Antrean</a> › Detail Kunjungan</div>
+<div class="page-head"><div><h1>Detail Kunjungan</h1><p>{{ $visit->patient->name }} · A-{{ str_pad($visit->queue_number,3,'0',STR_PAD_LEFT) }}</p></div></div>
+<div class="two-column"><section class="panel detail-card" data-clarity-mask="true"><h2>Informasi pasien</h2><div class="detail-grid"><div><span>No. RM</span><b>{{ $visit->patient->medical_record_number }}</b></div><div><span>NIK</span><b>{{ $visit->patient->nik }}</b></div><div><span>Nama</span><b>{{ $visit->patient->name }}</b></div><div><span>Usia</span><b>{{ $visit->patient->age }} tahun</b></div><div><span>Alergi obat</span><b>{{ $visit->patient->drug_allergy ?: 'Tidak ada' }}</b></div><div><span>Penjamin</span><b>{{ $visit->patient->guarantor }}</b></div></div></section><section class="panel" data-clarity-mask="true"><h2>Informasi kunjungan</h2><div class="detail-grid"><div><span>Poli</span><b>{{ $visit->department->name }}</b></div><div><span>Dokter</span><b>{{ $visit->doctor->name }}</b></div><div><span>Jadwal</span><b>{{ substr($visit->schedule,0,5) }}</b></div><div><span>Status</span><b>{{ $visit->status }}</b></div><div class="full-field"><span>Keluhan</span><b>{{ $visit->complaint ?: '-' }}</b></div></div></section></div>
+@endsection
