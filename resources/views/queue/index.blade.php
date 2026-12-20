@@ -15,7 +15,7 @@
             <a href="{{ route('dashboard') }}">Dashboard</a>
             &rsaquo; Antrean
         </div>
-        <h1>Antrean Hari Ini</h1> // LETAKNYA DISINI YA 
+        <h1>Antrean Hari Ini</h1>
         <p>
             {{ $counts['Semua'] }} pasien
             &middot; {{ $counts['Menunggu TTV'] }} menunggu TTV
