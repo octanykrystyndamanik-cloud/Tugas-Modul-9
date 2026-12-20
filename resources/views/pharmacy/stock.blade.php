@@ -89,7 +89,7 @@
 
                 <!-- Tanggal Kedaluwarsa -->
                 <div class="field">
-                    <label for="expiryDate">Tanggal Kedaluwarsa (EXP)</label>
+                    <label for="expiryDate">Tanggal Kedaluwarsa</label>
                     <input
                         type="date"
                         id="expiryDate"
