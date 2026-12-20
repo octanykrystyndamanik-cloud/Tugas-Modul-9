@@ -37,6 +37,14 @@
     .dashboard-page .quick-card:hover { border-color: #1478a5; transform: translateY(-1px); }
     .dashboard-page .quick-card b { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; }
     .dashboard-page .quick-card span { color: #6b7280; font-size: 11px; }
+    .dashboard-page .receptionist-actions .quick-card { background: #eaf4fa; border-color: #b8d7e8; color: #124f70; }
+    .dashboard-page .receptionist-actions .quick-card span { color: #426b81; }
+    .dashboard-page .receptionist-actions .quick-card:hover,
+    .dashboard-page .receptionist-actions .quick-card:focus-visible { background: #d9edf7; border-color: #176d96; }
+    .dashboard-page .receptionist-actions .quick-card:first-child { background: #176d96; border-color: #176d96; color: #ffffff; }
+    .dashboard-page .receptionist-actions .quick-card:first-child span { color: #e5f3fa; }
+    .dashboard-page .receptionist-actions .quick-card:first-child:hover,
+    .dashboard-page .receptionist-actions .quick-card:first-child:focus-visible { background: #0f5273; border-color: #0f5273; }
     .dashboard-page .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
     .dashboard-page .stat-card { min-height: 84px; padding: 14px 15px; background: #ffffff; border: 1px solid #dce3e8; border-radius: 10px; box-sizing: border-box; }
     .dashboard-page .stat-card span { display: block; margin-bottom: 4px; color: #6b7280; font-size: 11px; }
@@ -541,7 +549,7 @@
     {{-- 4. DASHBOARD RESEPSIONIS --}}
     @else
 
-        <div class="quick-grid">
+        <div class="quick-grid receptionist-actions">
             <a href="{{ route('patients.create') }}" class="quick-card">
                 <b>+ Pasien Baru</b>
                 <span>Daftarkan identitas pasien</span>
