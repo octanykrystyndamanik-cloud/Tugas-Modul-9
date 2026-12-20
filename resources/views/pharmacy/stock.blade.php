@@ -54,29 +54,57 @@
     </section>
 
     <div style="display:flex;flex-direction:column;gap:16px;">
+       
         <section class="panel">
             <div class="panel-head">
                 <h2>Tambah Stok Obat</h2>
             </div>
+
             <form method="POST" action="{{ route('stock.restock') }}" data-validate="true" style="display:flex;flex-direction:column;gap:12px;">
                 @csrf
+
                 <div class="field">
                     <label for="stockSelect">Pilih Obat</label>
                     <select id="stockSelect" name="medicine_id" required>
                         @foreach($medicines as $med)
-                            <option value="{{ $med->id }}">{{ $med->name }} (sisa {{ $med->stock }} {{ $med->unit }})</option>
+                            <option value="{{ $med->id }}">
+                                {{ $med->name }} (sisa {{ $med->stock }} {{ $med->unit }})
+                            </option>
                         @endforeach
                     </select>
                 </div>
+
                 <div class="field">
                     <label for="stockQty">Jumlah Tambah</label>
-                    <input type="number" id="stockQty" name="qty" min="1" max="10000" placeholder="Mis. 50" required>
+                    <input
+                        type="number"
+                        id="stockQty"
+                        name="qty"
+                        min="1"
+                        max="10000"
+                        placeholder="Mis. 50"
+                        required
+                    >
                 </div>
+
+                <!-- Tanggal Kedaluwarsa -->
+                <div class="field">
+                    <label for="expiryDate">Tanggal Kedaluwarsa</label>
+                    <input
+                        type="date"
+                        id="expiryDate"
+                        name="expiry_date"
+                        min="{{ now()->toDateString() }}"
+                        required
+                    >
+                </div>
+
                 <button type="submit" class="btn primary full" data-loading-text="Memperbarui Stok...">
                     + Tambah Stok
                 </button>
             </form>
         </section>
+
 
         <section class="panel">
             <div class="panel-head">
